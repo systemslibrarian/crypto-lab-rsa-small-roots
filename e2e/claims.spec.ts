@@ -92,6 +92,10 @@ test('the actual attack worker payload is public-only, and delayed stale results
 });
 test('Wiener recovery, sufficient boundary, and RSA checks are recomputed from displayed integers',async({page})=>{
   await boot(page);await chooseWiener(page);
+  await expect(page.locator('#challenge-content')).toContainText('N = pq for distinct same-bit-length primes');
+  await expect(page.locator('#challenge-content')).toContainText('least positive d⁻¹ mod φ(N)');
+  await expect(page.locator('#challenge-content')).toContainText('outside this model is an observation, not this theorem');
+  await page.locator('.math-details>summary').click();await expect(page.locator('.math-details')).toContainText('not a proved threshold');
   const N=await read(page,'public-N'),e=await read(page,'public-e'),D=await read(page,'wiener-boundary'),expectedD=wienerBoundary(N);
   expect(D).toBe(expectedD);expect(81n*D**4n<N).toBe(true);expect(81n*(D+1n)**4n>=N).toBe(true);
   expect(await read(page,'wiener-lemma-bound')).toBe(BigInt(2*N.toString(2).length));
@@ -101,6 +105,7 @@ test('Wiener recovery, sufficient boundary, and RSA checks are recomputed from d
   expect(d).toBe(secret);expect(p*q).toBe(N);expect(await read(page,'wiener-product')).toBe(N);expect(e*d%phi).toBe(1n);expect(await read(page,'wiener-inverse-check')).toBe(1n);
   const message=await read(page,'wiener-message'),ciphertext=await read(page,'wiener-ciphertext'),decrypted=await read(page,'wiener-decrypted');
   expect(pow(message,e,N)).toBe(ciphertext);expect(pow(ciphertext,d,N)).toBe(message);expect(decrypted).toBe(message);
+  await expect(page.locator('#qualification')).toContainText('heuristic algebraic-independence assumption');
   await inspect(page,'wiener');await expect(page.locator('#wiener-content tbody tr')).not.toHaveCount(0);await expect(page.locator('#wiener-content .wiener-row-win')).toHaveCount(1);
 });
 test('Wiener reselect is a no-op and changing private-exponent width retires the result',async({page})=>{
@@ -124,6 +129,7 @@ test("Wiener no-recovery evidence keeps the negative claim visible and never pre
   await expect(page.locator('#recovery')).toHaveAttribute('data-value','false');await expect(page.locator('#recovery')).toContainText('NOT A SAFETY RESULT');
   await expect(page.locator('#reveal')).toHaveAttribute('data-outcome','not-recovered');await expect(page.locator('#reveal-eyebrow')).toContainText('AMBER');
   await expect(page.locator('#negative-claim')).toHaveText("Surviving Wiener's attack does not make a small private exponent safe.");
+  await expect(page.locator('#qualification')).toContainText('not a proved threshold');
   const d=await read(page,'wiener-secret-d'),p=await read(page,'wiener-p'),q=await read(page,'wiener-q'),phi=(p-1n)*(q-1n),message=await read(page,'wiener-message'),ciphertext=await read(page,'wiener-ciphertext');
   expect(p*q).toBe(N);expect(e*d%phi).toBe(1n);expect(pow(ciphertext,d,N)).toBe(message);expect(81n*d**4n>=N).toBe(true);expect(d**250n<N**73n).toBe(true);
   await expect(page.locator('#boneh-durfee-check')).toHaveText('d^250 < N^73');await expect(page.locator('#certificate')).toHaveAttribute('data-value','true');

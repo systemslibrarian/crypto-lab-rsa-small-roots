@@ -8,7 +8,7 @@ An inspectable browser lab that recovers an unknown suffix of a known-prefix tex
 
 The mathematical engine uses BigInt integer arithmetic, fraction-free exact LLL, an independently recomputed rational Gram–Schmidt verifier, and complete bounded Sturm searches. It tracks an integer transformation U and checks `B_reduced = U B_original`, `det(U) = ±1`, reducedness, full rank, and determinant. Rounded displays never decide a verdict.
 
-The Wiener scenario is deliberately separate from the lattice engine. Exact BigInt Euclid expands `e/N`; each convergent `k/d` must reconstruct an integral φ(N), a square discriminant, factors whose product is N, the inverse relation, and an RSA round trip. The sufficient guarantee is the exact inequality `81d⁴ < N`, not an observed cutoff.
+The Wiener scenario is deliberately separate from the lattice engine. Its generated model uses `N = pq` for distinct same-bit-length primes and the least positive `e = d⁻¹ mod φ(N)`, so `1 ≤ e < φ(N)` and `ed ≡ 1 mod φ(N)`. Exact BigInt Euclid expands `e/N`; each convergent `k/d` must reconstruct an integral φ(N), a square discriminant, factors whose product is N, the inverse relation, and an RSA round trip. Under that model the sufficient guarantee is the exact inequality `81d⁴ < N`, not an observed cutoff for arbitrary public keys.
 
 For `r = degree(f)`, `n = rm+t`, and `X = 2^k`, basis rows are the coefficients of `g(Xz)`:
 
@@ -31,7 +31,7 @@ Integer-root extraction keeps the original h intact, makes a primitive square-fr
 3. **Factor from high bits.** Reveal high bits of the larger of two distinct equal-bit-length probable primes. The default hides 80 bits and uses a 6-dimensional lattice with `(m,t) = (3,3)`.
 4. **Follow the evidence.** Open public inputs, finite bounds, original and reduced matrices, U, actual row-operation traces, selected polynomials, integer-root records, or every continued-fraction convergent and its exact rejection reason. Export a JSON transcript containing exact decimal integers and public information.
 5. **Widen the unknown.** Message widths create related messages and ciphertexts; factor widths keep the same target prime; Wiener widths generate fresh keys. Every input change retires old results immediately.
-6. **Recover a small private exponent.** Generate 512-, 768-, or 1024-bit RSA keys with a chosen d width, watch exact convergents of e/N reconstruct the factors, and compare observed recovery with Wiener’s sufficient bound and the cited Boneh–Durfee range.
+6. **Recover a small private exponent.** Generate 512-, 768-, or 1024-bit RSA keys with a chosen d width, watch exact convergents of e/N reconstruct the factors, and compare observed recovery with Wiener’s sufficient bound and Boneh–Durfee’s cited heuristic range.
 
 ## When to Use It
 
@@ -51,7 +51,7 @@ Deployment target: <https://systemslibrarian.github.io/crypto-lab-rsa-small-root
 - A correct encryption/decryption round trip does not establish confidentiality. The default visible result is **DECRYPTS CORRECTLY — SUFFIX RECOVERED WITHOUT THE PRIVATE KEY**.
 - No verified root found, cancellation, resource limit, invalid input, and integrity error are different states. None establishes security. A completed certified search missing a valid simulator target is an integrity defect.
 - A failed certificate does not imply recovery is impossible. Asymptotic `N^(1/3)` and `N^(1/4)` are background scales, not finite guarantees for every preset.
-- Wiener’s attack needs `d < N^(1/4)/3` for its guarantee. Failing above it is not safety: Boneh–Durfee (not run here) reaches `N^0.292`.
+- Under the stated generated-key model, Wiener’s theorem guarantees recovery for `d < N^(1/4)/3`. Failing above it is not safety. Boneh–Durfee (not run here) reports the `N^0.292` range under a heuristic algebraic-independence assumption; it is not a proved threshold.
 - Increasing e is not a general repair for textbook RSA’s missing secure encoding. This known-prefix/small-suffix model does not directly describe correctly implemented RSA-OAEP; see [PKCS #1 §7.1](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1).
 
 The browser CSPRNG supplies fresh candidates and uniformly rejection-sampled witnesses. A small-prime sieve and 64 independent Miller–Rabin rounds establish probable primality, not a primality proof. Distinct primes have equal bit lengths; the requested modulus length is checked. Message keys have `gcd(3,φ(N)) = 1` and a checked simulator round trip. Keys and secrets remain in memory in the simulator worker. The Wiener attacker receives exactly `{ scenario, N, e }`; every allowlisted attack payload excludes factors, private exponents, secrets, simulator seeds, and oracle closures. This separation is a teaching boundary; it does not hide browser memory from the browser’s owner.
@@ -99,7 +99,7 @@ npm run test:browser
 npm run test:mutations
 ```
 
-The local suites pass **63 unit/fixture tests** and **23 browser tests**, including zero accessibility violations in the driven desktop and 320px states. `npm test` builds first, then runs Vitest. `npm run test:browser` runs the complete accessibility and claims gate; `test:a11y` and `test:claims` run those portions independently. Browser tests exercise the production build on the dedicated strict port 4218. In addition to the lattice claims, they independently recompute Wiener’s strict integer boundary, p·q, the inverse relation, a random-message round trip, the public-only payload, result retirement, and the pinned negative claim. They exercise invalidation, cancellation, reset, export, keyboard access, 320px reflow, and injected integrity failures that must withdraw success and disable export. The WCAG gate uses axe plus painted text and per-side control contrast oracles adapted from Schnorr Forge under MIT, with no exemptions.
+The local suites pass **63 unit/fixture tests** and **24 browser tests**, including zero accessibility violations in the driven desktop and 320px states. `npm test` builds first, then runs Vitest. `npm run test:browser` runs the complete accessibility and claims gate; `test:a11y` and `test:claims` run those portions independently. Browser tests exercise the production build on the dedicated strict port 4218. In addition to the lattice claims, they independently recompute Wiener’s strict integer boundary, p·q, the inverse relation, a random-message round trip, the public-only payload, result retirement, and the pinned negative claim. They exercise invalidation, cancellation, reset, export, keyboard access, 320px reflow, and injected integrity failures that must withdraw success and disable export. The WCAG gate uses axe plus painted text and per-side control contrast oracles adapted from Schnorr Forge under MIT, with no exemptions.
 
 Published known-answer control: [SageMath’s root-4 example](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_modn_dense_ntl.html), `N = 10001`, `f = x³ + 10x² + 5000x − 222`; this solver commits `X = 8, m = 2, t = 2`. It tests actual recovery through LLL and Sturm search.
 
@@ -129,7 +129,8 @@ The desktop and 320px viewport runs used headless Chromium 156.0.8078.4 on macOS
 The page independently reconstructs every convergent and candidate from the public key,
 checks both directions of each exact-message RSA round trip, and checks revealed theorem
 and bit-length labels before publishing a completed result or enabling export. The Wiener
-sufficient bound assumes distinct, same-bit-length RSA primes. The attacker uses a fresh
+sufficient bound is presented for the generated model: distinct, same-bit-length RSA primes
+and the least positive `e = d⁻¹ mod φ(N)`. The attacker uses a fresh
 WebCrypto random message for its public recovery check. Changing the budget during key
 preparation starts a current challenge rather than stranding the generation request.
 

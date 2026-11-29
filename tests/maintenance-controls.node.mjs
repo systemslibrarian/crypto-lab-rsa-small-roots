@@ -93,7 +93,7 @@ test('every job has an explicit timeout', () => {
 });
 
 test('documented measured evidence matches the current gated inventory', () => {
-  assert.match(readme, /\*\*63 unit\/fixture tests\*\* and \*\*23 browser tests\*\*/);
+  assert.match(readme, /\*\*63 unit\/fixture tests\*\* and \*\*24 browser tests\*\*/);
   assert.match(readme, /\*\*30 of 30 compiling faults\*\*/);
   const mutationCount = [...mutationSource.matchAll(/^  \{name:/gm)].length;
   assert.equal(mutationCount, 30);
