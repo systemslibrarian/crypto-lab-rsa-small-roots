@@ -138,3 +138,13 @@ The independent Python checker requires a complete recorded ladder and matching 
 Source mutations are replayed in the deployment gate; only the named assertion can kill a
 mutation, with passing baseline and restored controls. Browser coverage includes corrupted
 Wiener ladders, theorem metadata, encryption samples, and missing reveal evidence.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **RSA specification.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). The RSA function and encoding specification, as construction background.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -15,3 +15,20 @@
 @media(max-width:640px){#app{padding:0 16px}.cl-topbar{position:static}.cl-hero{flex-direction:column;gap:18px;margin:24px 0}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%;padding:15px}.cl-sub{display:none}.cl-btn span{display:none}.scope{flex-direction:column;align-items:flex-start;gap:6px;font-size:.68rem}.scenario-switch{grid-template-columns:1fr;gap:8px}#app .scenario-switch button{padding:12px;gap:10px;align-items:flex-start;font-size:.77rem}.scenario-index{display:none}.scenario-arrow{display:none}.scenario-switch small{font-size:.64rem}.workspace{grid-template-columns:1fr}.setup{border-right:0;border-bottom:1px solid var(--border)}.field-grid{grid-template-columns:1fr 1fr}.experiment{padding:20px}.secret-map{flex-direction:row;margin-top:20px;gap:7px}.known-segment{flex-basis:50%}.unknown-segment{flex:1}.unknown-cells{gap:3px;flex-wrap:wrap}.unknown-cells span{min-width:20px}.segment-label{font-size:.56rem}.known-segment code{font-size:.7rem}.challenge-facts{grid-template-columns:repeat(3,1fr)}.challenge-facts span{font-size:.51rem}.challenge-facts strong{font-size:.73rem}.results{grid-template-columns:1fr}.results article{padding:15px 18px}.results strong{margin-top:10px}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}.section-heading button{font-size:.75rem!important}.reveal{padding:18px}.learning-grid{grid-template-columns:1fr;gap:17px}.learn-section>h2{font-size:1.35rem!important}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}.detail-content{padding:10px 12px 20px}.trace-controls{flex-wrap:wrap;gap:10px}.trace-controls label{order:3;flex-basis:100%}.privacy-note{flex-direction:column;gap:8px}summary{font-size:.8rem}summary>span{margin-right:8px}.scripture-footer{text-align:left}.recovered-value code{font-size:1rem}}
 .results p,.segment-note{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
