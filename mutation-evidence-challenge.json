@@ -1,0 +1,382 @@
+{
+  "recordedAt": "2026-12-22T16:42:19.943Z",
+  "testFile": "src/challenge/small-secrets.test.ts",
+  "sourceSha256": "255fb7deeb2a5680e2c942cdc4c0485a891bcadc6d5048e7678ad749c82a0194",
+  "baselineArtifactSha256": "6ac85c32cf25ce6532137e09678a1b20e725cf347c6f7d7d23f530f2a355bb52",
+  "restoredArtifactSha256": "6ac85c32cf25ce6532137e09678a1b20e725cf347c6f7d7d23f530f2a355bb52",
+  "mutations": [
+    {
+      "name": "every d wins",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "8df5b13b378f80cf703cd54b2d3e4b647e8a5054a399071ddfea8c34cbb3ae64",
+      "failedTest": "accepts every d that decrypts for one of the two keys, and no other d"
+    },
+    {
+      "name": "d must decrypt for both keys",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "5f23618e369945f0ec8ef3164291477bdd4e4632d33b5aaa9de1e9b7a41f582e",
+      "failedTest": "accepts every d that decrypts for one of the two keys, and no other d"
+    },
+    {
+      "name": "only the first key counts",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "6674a0f741c4cf2376f10993b77bc4122609e907216b8a17b45e348c4785275f",
+      "failedTest": "accepts every d that decrypts for one of the two keys, and no other d"
+    },
+    {
+      "name": "the ciphertext check is replaced by the product p times q",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "628fb57089f5a4d92c97bfc75de6e3d0cf4e07bb386a6ebc06639d47451683a1",
+      "failedTest": "accepts every d that decrypts for one of the two keys, and no other d"
+    },
+    {
+      "name": "both keys are tested with the first public key",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "60ebc6756010be20092b70d8067eb4ac0c02b43ec4a9211de408ae5c4aef35d1",
+      "failedTest": "accepts every d that decrypts for one of the two keys, and no other d"
+    },
+    {
+      "name": "every suffix wins",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "562f6f87bbb68bab10b2282013e0551957f94d29f96c18c84af828fb159d7dde",
+      "failedTest": "accepts only the suffix that encrypts to c"
+    },
+    {
+      "name": "the judge of the suffix is turned around",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "b005958ed30a1157f0163c8df08205dcd49d6d7a9879c6bec26fdee053c6f343",
+      "failedTest": "accepts only the suffix that encrypts to c"
+    },
+    {
+      "name": "the answer is read with the least significant byte first",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "8ba33ee9b738d7b3f37a5883b58a25cfbb8c3b9762abc4043b3511337758024b",
+      "failedTest": "accepts only the suffix that encrypts to c"
+    },
+    {
+      "name": "the small d is above the guarantee",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "c4101107c8167b28418d244dc4c7e5ab566b7809c2c7b7010ccc6d82ee15f5ce",
+      "failedTest": "makes one key with a small d and one control key for every game"
+    },
+    {
+      "name": "the control key is weak too",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "b0b23176057676470c1a303872a6195b8ae374def3c6f230366d1d2b3b1c2b03",
+      "failedTest": "makes one key with a small d and one control key for every game"
+    },
+    {
+      "name": "every game repeats the first two keys",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "80c6e1d8270adec4b9d1bd6a4215f0a0702572fc29ca0afb36fa3ed5e72b4a18",
+      "failedTest": "makes one key with a small d and one control key for every game"
+    },
+    {
+      "name": "the weak key always comes first",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "0783197c85ae8c74ce32db7bb0df99cd95e8efccaea86819e2f18cec485edd82",
+      "failedTest": "gives the two keys in a random order"
+    },
+    {
+      "name": "the test message is always the same",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "cd4ba2b89f7a8c5b12e4cec6f28ade26d1e57656ce238a05072a15627962849f",
+      "failedTest": "judges d with a new random message in every game"
+    },
+    {
+      "name": "the test message may be 0 or 1",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "8bc1b3eb05f741cfd554ad59e2b27574b3fcd201b5abfa3d1d706c9db8142560",
+      "failedTest": "judges d with a new random message in every game"
+    },
+    {
+      "name": "the test message may be N - 1",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "5cadb085f2003745bd246c4a5a20ac85964f230d7b26e078e873ccc7cc161c79",
+      "failedTest": "judges d with a new random message in every game"
+    },
+    {
+      "name": "every game repeats the first message",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "9a980e332a7fc80616a6c3718c4367c2a53642b8ef015bba813b3c9647098d78",
+      "failedTest": "makes a new modulus and a new suffix for every message"
+    },
+    {
+      "name": "the modulus is longer than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "f44f66d2fd34f431edb22aa15770cbbb86c5f6991dee1245af5f639a5775b4c1",
+      "failedTest": "makes a new modulus and a new suffix for every message"
+    },
+    {
+      "name": "a smaller private exponent than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "34f318ba366253f80c75603c65e6378f2810c52ee13881c007623923f7330d12",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "a control exponent inside the guarantee",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "6b237f62996563d9c5d85043884985c5e69c6feafa3f9c36ec1253ac038ad8dd",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "info() gives away a private exponent",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "815d01bf48a0949ced8800fe081123e54729cfde4235df354fe0761eea6636bf",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "info() swaps N and e",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "e21bfd9a8ba6f7722042e186bf269fc5d382e89b6d646c580375ae3778f93814",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "info() gives N in place of c",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "5995933f15baf85b8a7f338b8d5bfcb4cfef685a21321723418736cde760a96f",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "info() withholds the prefix",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "7bc29058826fcdb55e4276b5292fb3109ada4e6b9bfd60021b05425e2dcf5a51",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "another prefix than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "973a0cf6fd10689b9a87c85a7ec785061e4659aa49b581522cb94b814e5bfe37",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "more info calls than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "398d778ab096c81424deeb6981a769edd98cfdec91c581e961a4a446eba760a8",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "info calls are not limited",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "db25079ebb37ff1f6ba8b056a0f47b0f704371ddc47041601065f165045aa64d",
+      "failedTest": "stops the game on a wrong argument or one call too many"
+    },
+    {
+      "name": "more reductions than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "9e09ade5226f25e74ec53d40c9a39dad73a397ce097ba623faae8a4878d57841",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "reductions are not limited",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "4a1e1a4e7e34fe6c869418801a178109d62d668fe33ca34719f5e4236812036f",
+      "failedTest": "stops the game on a wrong argument or one call too many"
+    },
+    {
+      "name": "more root searches than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "b8cf4b355c2746a9f6a05b902a4fc88f9cd1db7fe2d2945f1c327de65ede5474",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "root searches are not limited",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "4e4f7a4f26048d6dae02425caf8e3022b7d099f2e9388df444d57e32533293ff",
+      "failedTest": "stops the game on a wrong argument or one call too many"
+    },
+    {
+      "name": "all helpers share a limit that is too small",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "7f3ecf7fee69947d7ce38e9d12068384f67d60e9754097cdc1083ba29e2edc1f",
+      "failedTest": "stops the game on a wrong argument or one call too many"
+    },
+    {
+      "name": "info() ignores a wrong argument",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "f41daf91b2cd98a4fda6a497a6a7d12980bdb07b0e993495c94baa94866bb52e",
+      "failedTest": "stops the game on a wrong argument or one call too many"
+    },
+    {
+      "name": "a short answer is accepted",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "af78040cabecc2e6fb7cedbd36b6812e26e705a9fbf2177693d07c63a3f43d26",
+      "failedTest": "stops the game on a wrong return type"
+    },
+    {
+      "name": "a long answer is accepted",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "e64de5cb1cf1dc0a4762fa71ee8de19b230fb389c006ae5a6780e1ad88207377",
+      "failedTest": "stops the game on a wrong return type"
+    },
+    {
+      "name": "a wrong type is named wrongly",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "63a0a8bbc274985ea90a0870d84cfb1cc7d51f206eacd8b3106928b43972c2cb",
+      "failedTest": "stops the game on a wrong return type"
+    },
+    {
+      "name": "a basis with one row is accepted",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "87bdcf100fa3428f07946251863868094f51cdfa1bb48c4be5a144d59edbf5db",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "a larger basis is accepted",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "90c3446eb311e972e96927493d1143b168316d4b892824cdd54466f7320a20a8",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "longer numbers are accepted",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "24792297e690f602c0df08ee8a10b75ee28fe2d03431200da548b274a3dc5c69",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "the digits of a number are not limited",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "fee139380f9d8e8d81e594ba10096f8f0a64633bf5d88d44a63c76a07dc3a040",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "the minus sign counts as a digit",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "09c84a7ab617e6fed79ad50a5a030a42d8347ef103e0f2850455c42e46e75aa8",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "numbers need not be decimal text",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "600ff2d32e88adf455b19bf3130a703140d8597eca72400d3bf55ade4c7d45fc",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "spaces and plus signs are accepted",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "56b0d7e4ff19e6e09b6a9085fd62fa94927f38f0f28bf9477dde5c59174f4534",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "the basis need not be square",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "363013bf458deea65b3c099177dfc9ac70aa6c9a311dde9d6f2843454030d160",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "the number of rows is not checked",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "1b02342d977336b67842d4e11bf185a4881a8aa38cecf8ec84d83c5a1c592c50",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "dependent rows are not named",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "9b36aec0150fa4737062336eb495a49df3a76fd9d26787d861ba6f593695ed20",
+      "failedTest": "refuses a basis that is not a square list of whole numbers as text"
+    },
+    {
+      "name": "the length of the polynomial is not checked",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "e80f0a2906406209b018f7fff668d732eb7257c42d9bd9062e1e05a30552f7b5",
+      "failedTest": "refuses a polynomial that is not a list of whole numbers as text"
+    },
+    {
+      "name": "the zero polynomial is not named",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "4d781bf09c28e6a10b78fdd8b510829875ef4fdcd19c3ef98cfb2aa716c0bb3f",
+      "failedTest": "refuses a polynomial that is not a list of whole numbers as text"
+    },
+    {
+      "name": "oracle.reduce returns the rows unchanged",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "1b1aff15915320e3323d1275342768ed4217ce4997b29b20748600cdc631bc65",
+      "failedTest": "reproduces the SymPy reductions and roots, and the root 4 of the SageMath example"
+    },
+    {
+      "name": "oracle.roots searches a smaller range",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "75802eba5a41d58067e5a11996a6f8290dee889f8cc48d8d29d1cb72f7a053c3",
+      "failedTest": "reproduces the SymPy reductions and roots, and the root 4 of the SageMath example"
+    },
+    {
+      "name": "zero bytes are not named",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "2469d3363772f055ef4ce130895a4c50c1648d13030eb260de2eaaf058c60cd8",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "the wrong key is named",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "a31ab063219bebc034729461f2564e2779247190f06b6d8879606cf44e3f7e97",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "the control key is called weak",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "f7e69ca8c61c72ba01ad58391d2c4c542a0dd07f18b95864310850ac64d4d489",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "a recovered message is called wrong",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "c478c63122ba02116a2d007c971d25b8623e27af09bb202b6ae1d8afd59e6193",
+      "failedTest": "says what happened in plain words"
+    },
+    {
+      "name": "the record hides which key was broken",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "f1cdf8a51c7589b2304d0612568160d209de5fd8bc974204c772bb9ddfe7f9d1",
+      "failedTest": "records the checks with the result"
+    },
+    {
+      "name": "the record forgets the root searches",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "900d5760be9b4f912b527e8f02c2d1f325f340506cf72c49bbc7531ddfdd231a",
+      "failedTest": "records the checks with the result"
+    },
+    {
+      "name": "the record names another d",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "141405a8c29f4b9358f390f4d0c50b41207418b2758aaef779e94906f2de6db4",
+      "failedTest": "records the checks with the result"
+    },
+    {
+      "name": "the record gives both keys the bits of the small d",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "e1b60951e03e51cbd495c62f1bffc4bb4f4ec17dce093384c5b2de67b4e69803",
+      "failedTest": "records the checks with the result"
+    },
+    {
+      "name": "the record always says that the suffix encrypts to c",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "be68a5c762d1d43b2c945103b164f24ed82e8693111e148890cb0258f80dc652",
+      "failedTest": "records the checks with the result"
+    },
+    {
+      "name": "the record shows another test message",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "03dc6d3415556e7be76e3911d63accfb2aa401a76e8afb243c08b013dfe0e02b",
+      "failedTest": "judges d with a new random message in every game"
+    },
+    {
+      "name": "the keys of small-d are longer than the page says",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "d3cdb0196c1831d9d48f622dffcbcd3b6bdca5ea91a6ed525f887cd0e4aefb8b",
+      "failedTest": "makes one key with a small d and one control key for every game"
+    },
+    {
+      "name": "info() gives another public exponent",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "87341a4ca4df8d4d7e84f6c990c2c00b43e696e56e0da7bece6c23cb52a55699",
+      "failedTest": "pins the sizes, the limits and what info() discloses"
+    },
+    {
+      "name": "oracle.roots returns only the first root",
+      "file": "src/challenge/small-secrets.ts",
+      "artifactSha256": "61e825628c02add08fb92b6c9d30a9354820d67756fb21b7ab0cd9ea4e1954b6",
+      "failedTest": "reproduces the SymPy reductions and roots, and the root 4 of the SageMath example"
+    }
+  ],
+  "allKilled": true
+}

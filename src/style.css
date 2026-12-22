@@ -32,3 +32,52 @@
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout{margin:0 0 18px;border-radius:9px;background:var(--surface)}
+.challenge-callout a{font-weight:700}
+/* The panel and the footer stand after <main> and keep the width of the page above them. */
+#challenge,body>.scripture-footer{width:calc(min(1344px,100%) - 80px);margin-inline:auto}
+body>.scripture-footer p{margin:.6rem 0}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: #d7c0ff;
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #28344b;
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-muted);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--check);
+  --student-ok-bg: #21392f;
+  --student-ok-ink: var(--text);
+  --student-warning: #f1cc75;
+  --student-warning-bg: #262217;
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: #251d21;
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin-block: 0 24px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  /* The sticky Crypto Lab bar must not cover the heading after a Challenge link. */
+  scroll-margin-top: 5rem;
+}
+/* The page lays out every list of terms as two columns. The panel lays out its own lists. */
+#challenge .student-card-facts{grid-template-columns:minmax(0,1fr)}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Many code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+@media(max-width:1060px){#challenge,body>.scripture-footer{width:calc(100% - 48px)}}
+@media(max-width:640px){#challenge,body>.scripture-footer{width:calc(100% - 32px)}#challenge{padding:16px}}

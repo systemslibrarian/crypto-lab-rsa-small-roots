@@ -13,3 +13,4 @@ unit-tests.json
 public/deployment.json
 
 .vitest/
+__pycache__/

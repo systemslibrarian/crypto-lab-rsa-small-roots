@@ -1,4 +1,5 @@
 import './style.css';
+import { mountSmallRootsChallenge } from './student-challenge';
 import { allowlistChallenge,derive,verifyCandidate,type Challenge,type Parameters,type AttackResult } from './attacks/public';
 import { bitLength,integerRoot,powMod } from './math/integer';
 import { evaluate } from './math/polynomial';
@@ -272,3 +273,16 @@ el('export').onclick=()=>{
   a.href=url;a.download=`rsa-small-roots-${scenario}-${runId}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 bindSimulator();illustration();buildChallenge(true);
+
+const panel=document.getElementById('challenge');
+if(panel) {
+  mountSmallRootsChallenge(panel);
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks=():void=>{
+    if(location.hash!=='#student-adversary'&&location.hash!=='#attack-challenge')return;
+    history.replaceState(null,'',`${location.pathname}${location.search}#challenge`);
+    panel.scrollIntoView({block:'start'});
+  };
+  openOldLinks();
+  window.addEventListener('hashchange',openOldLinks);
+}

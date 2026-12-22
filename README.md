@@ -6,6 +6,8 @@ Coppersmith · Howgrave-Graham · Exact LLL
 
 An inspectable browser lab that recovers an unknown suffix of a known-prefix textbook RSA message with exponent 3, recovers the larger prime of an RSA modulus from its high bits, or applies Wiener’s continued-fraction attack to a dangerously short private exponent. A separate simulator generates each challenge; the attacker works from public information only. This is a teaching demo, not production crypto.
 
+In the [Challenge](#challenge-recover-a-small-rsa-secret-yourself), students write the attacks themselves in Python, inside the page. They recover a private exponent that is too small and the missing end of a known-prefix message, and they measure how often their programs win against fresh games.
+
 The mathematical engine uses BigInt integer arithmetic, fraction-free exact LLL, an independently recomputed rational Gram–Schmidt verifier, and complete bounded Sturm searches. It tracks an integer transformation U and checks `B_reduced = U B_original`, `det(U) = ±1`, reducedness, full rank, and determinant. Rounded displays never decide a verdict.
 
 The Wiener scenario is deliberately separate from the lattice engine. Its generated model uses `N = pq` for distinct same-bit-length primes and the least positive `e = d⁻¹ mod φ(N)`, so `1 ≤ e < φ(N)` and `ed ≡ 1 mod φ(N)`. Exact BigInt Euclid expands `e/N`; each convergent `k/d` must reconstruct an integral φ(N), a square discriminant, factors whose product is N, the inverse relation, and an RSA round trip. Under that model the sufficient guarantee is the exact inequality `81d⁴ < N`, not an observed cutoff for arbitrary public keys.
@@ -32,6 +34,40 @@ Integer-root extraction keeps the original h intact, makes a primitive square-fr
 4. **Follow the evidence.** Open public inputs, finite bounds, original and reduced matrices, U, actual row-operation traces, selected polynomials, integer-root records, or every continued-fraction convergent and its exact rejection reason. Export a JSON transcript containing exact decimal integers and public information.
 5. **Widen the unknown.** Message widths create related messages and ciphertexts; factor widths keep the same target prime; Wiener widths generate fresh keys. Every input change retires old results immediately.
 6. **Recover a small private exponent.** Generate 512-, 768-, or 1024-bit RSA keys with a chosen d width, watch exact convergents of e/N reconstruct the factors, and compare observed recovery with Wiener’s sufficient bound and Boneh–Durfee’s cited heuristic range.
+7. **Challenge.** Write Wiener’s attack and the lattice attack yourself in Python and measure them against new keys. See the next section.
+
+## Challenge: recover a small RSA secret yourself
+
+The page runs the student's Python program in the browser. Every game starts the program again, with new keys and new secrets. The entry point of both exercises is `def recover(oracle) -> bytes:`.
+
+**1. A private exponent that is too small.** Each game makes two 512-bit keys with the lab's `generateSmallDKey`. One private exponent d has 120 bits, so `81d⁴ < N` always holds. The other one has 160 bits. It is above the guarantee and is the control.
+
+- The program receives: `oracle.info()` with N and e of both keys, in a random order. There are no other oracle calls.
+- It returns: the d of one of the two keys, as 64 bytes with the most significant byte first.
+- It wins when: this d decrypts a new random message for one of the two keys. The lab's `verifyWiener` does the check.
+
+**2. A message suffix.** Each game makes a new 512-bit key with e = 3 and encrypts the prefix `crypto-lab://known-prefix/` followed by 8 random bytes, with the lab's `generateKey` and `example`.
+
+- The program receives: N, c and the prefix. Two free helpers run the lab's own code: `oracle.reduce` is the exact LLL (at most 3 calls, 2 to 6 rows) and `oracle.roots` is the Sturm search for whole-number roots from 0 to 2^64 − 1 (at most 16 calls).
+- It returns: the 8 secret bytes.
+- It wins when: the prefix followed by these bytes encrypts to c. The lab's `verifyCandidate` does the check.
+
+| Program | Exercise 1 | Exercise 2 |
+| --- | --- | --- |
+| starter | 0% | 0% |
+| worked solution | 100%: it finds the 120-bit d and nothing for the 160-bit d | 100%: 64 unknown bits, and the finite bound for `(m,t) = (1,1)` covers 84 |
+| the solution without its key idea | 0%: a floating-point e/N keeps only 53 bits | 0%: without LLL, no row leads to the suffix |
+
+These numbers follow from theory. The tests measure them again. The games are about this lab's textbook RSA keys, which are weak on purpose. A program that finds nothing does not show that a key is safe.
+
+The page offers the same games as a download, `rsa-small-roots-python-kit.zip`, made from [`python/`](python/README.md). It holds starters, worked solutions, a separate Python version of both games and its own tests. It needs Python 3.10 or newer and nothing else:
+
+```sh
+cd python
+python3 run_game.py starters/small_d.py
+```
+
+The expected values in `python/fixtures/small-secrets.json` were made with the OpenSSL command line and SymPy, not with this lab's code. The tests of the page and the tests of the kit both reproduce them. The file also holds SageMath's published root-4 example.
 
 ## When to Use It
 
@@ -97,9 +133,12 @@ npm test
 npx playwright install chromium
 npm run test:browser
 npm run test:mutations
+npm run test:challenge-mutations
 ```
 
-The local suites pass **63 unit/fixture tests** and **24 browser tests**, including zero accessibility violations in the driven desktop and 320px states. `npm test` builds first, then runs Vitest. `npm run test:browser` runs the complete accessibility and claims gate; `test:a11y` and `test:claims` run those portions independently. Browser tests exercise the production build on the dedicated strict port 4218. In addition to the lattice claims, they independently recompute Wiener’s strict integer boundary, p·q, the inverse relation, a random-message round trip, the public-only payload, result retirement, and the pinned negative claim. They exercise invalidation, cancellation, reset, export, keyboard access, 320px reflow, and injected integrity failures that must withdraw success and disable export. The WCAG gate uses axe plus painted text and per-side control contrast oracles adapted from Schnorr Forge under MIT, with no exemptions.
+`npm test` runs the Python tests of the kit first, so it needs Python 3.10 or newer. The Challenge has its own tests, in addition to the numbers below: 18 unit tests in `src/challenge/`, 13 Python tests in `python/tests/` and 14 browser tests in `e2e/challenge.spec.ts` and `e2e/challenge-a11y.spec.ts`. `npm run test:challenge-mutations` puts 62 deliberate mistakes into the game, one at a time, and requires the named test to fail each time. Its last result is in `mutation-evidence-challenge.json`.
+
+The local suites of the exhibits pass **63 unit/fixture tests** and **24 browser tests**, including zero accessibility violations in the driven desktop and 320px states. `npm test` runs the Python tests, builds, and then runs Vitest. `npm run test:browser` runs the complete accessibility and claims gate; `test:a11y` and `test:claims` run those portions independently. Browser tests exercise the production build on the dedicated strict port 4218. In addition to the lattice claims, they independently recompute Wiener’s strict integer boundary, p·q, the inverse relation, a random-message round trip, the public-only payload, result retirement, and the pinned negative claim. They exercise invalidation, cancellation, reset, export, keyboard access, 320px reflow, and injected integrity failures that must withdraw success and disable export. The WCAG gate uses axe plus painted text and per-side control contrast oracles adapted from Schnorr Forge under MIT, with no exemptions.
 
 Published known-answer control: [SageMath’s root-4 example](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_modn_dense_ntl.html), `N = 10001`, `f = x³ + 10x² + 5000x − 222`; this solver commits `X = 8, m = 2, t = 2`. It tests actual recovery through LLL and Sturm search.
 
