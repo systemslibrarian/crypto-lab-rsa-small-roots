@@ -41,7 +41,7 @@
       "citation": "D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/s001459900030",
       "checkedUtc": "2026-12-23",
-      "note": "OpenAlex has no abstract for this work; the reading note describes the paper as the lab's own primary references and lessons already do."
+      "note": "OpenAlex has no abstract for this work; the reading note describes the paper as the lab's own primary references and lessons already do. Its one-variable modular method, two-variable integer method and high-bits factoring application are also the titles of its two EUROCRYPT '96 versions (OpenAlex W1749471906, doi:10.1007/3-540-68339-9_14; W2147906334, doi:10.1007/3-540-68339-9_16)."
     },
     {
       "catalogId": "CL29722",
