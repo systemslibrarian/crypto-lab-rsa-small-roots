@@ -25,6 +25,127 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc8017",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8017",
       "note": "Crossref lists K. Moriarty as editor, separately from the three authors; the visible citation preserves that role."
+    },
+    {
+      "catalogId": "CL17531",
+      "doi": "10.1007/s001459900030",
+      "title": "Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities",
+      "authors": [
+        "Don Coppersmith"
+      ],
+      "year": 1997,
+      "venue": "Journal of Cryptology",
+      "volume": "10",
+      "issue": "4",
+      "pages": "233-260",
+      "citation": "D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s001459900030",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex has no abstract for this work; the reading note describes the paper as the lab's own primary references and lessons already do."
+    },
+    {
+      "catalogId": "CL29722",
+      "doi": "10.1007/BFb0024458",
+      "title": "Finding small roots of univariate modular equations revisited",
+      "authors": [
+        "Nicholas Howgrave-Graham"
+      ],
+      "year": 1997,
+      "venue": "Cryptography and Coding (Lecture Notes in Computer Science)",
+      "pages": "131-142",
+      "citation": "N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0024458",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex has no abstract for this work; the reading note follows the lab's existing description of it as the modular-to-integer step."
+    },
+    {
+      "catalogId": "CL18637",
+      "doi": "10.1007/BF01457454",
+      "title": "Factoring polynomials with rational coefficients",
+      "authors": [
+        "A. K. Lenstra",
+        "Hendrik W. Lenstra Jr.",
+        "László Lovász"
+      ],
+      "year": 1982,
+      "venue": "Mathematische Annalen",
+      "volume": "261",
+      "issue": "4",
+      "pages": "515-534",
+      "citation": "A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf01457454",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex has no abstract for this work."
+    },
+    {
+      "catalogId": "CL18821",
+      "doi": "10.1109/18.54902",
+      "title": "Cryptanalysis of short RSA secret exponents",
+      "authors": [
+        "Michael J. Wiener"
+      ],
+      "year": 1990,
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": "36",
+      "issue": "3",
+      "pages": "553-558",
+      "citation": "M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.54902",
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row CL18821 has this title, author and year but the DOI of the one-page EUROCRYPT '89 abstract (10.1007/3-540-46885-4_36; OpenAlex lists page 372 only). The full journal paper is cited, as the page's Challenge and mathematics section already do."
+    },
+    {
+      "catalogId": "CL20392",
+      "doi": "10.1109/18.850673",
+      "title": "Cryptanalysis of RSA with private key d less than N^0.292",
+      "authors": [
+        "Dan Boneh",
+        "Glenn Durfee"
+      ],
+      "year": 2000,
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": "46",
+      "issue": "4",
+      "pages": "1339-1349",
+      "citation": "D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.850673",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL4101",
+      "doi": "10.1007/978-3-642-42045-0_18",
+      "title": "Factoring RSA Keys from Certified Smart Cards: Coppersmith in the Wild",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Yun-An Chang",
+        "Chen-Mou Cheng",
+        "Li-Ping Chou",
+        "Nadia Heninger",
+        "Tanja Lange",
+        "Nicko van Someren"
+      ],
+      "year": 2013,
+      "venue": "Advances in Cryptology - ASIACRYPT 2013 (Lecture Notes in Computer Science)",
+      "pages": "341-360",
+      "citation": "D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-42045-0_18",
+      "checkedUtc": "2026-12-23",
+      "note": "The OpenAlex record for this DOI has no abstract; the abstract was read from OpenAlex's record of the same paper's ePrint version (W2949804573, eprint.iacr.org/2013/599)."
+    },
+    {
+      "catalogId": "CL28270",
+      "doi": "10.1007/978-3-642-02295-1_10",
+      "title": "Using LLL-Reduction for Solving RSA and Factorization Problems",
+      "authors": [
+        "Alexander May"
+      ],
+      "year": 2009,
+      "venue": "The LLL Algorithm (Information Security and Cryptography)",
+      "pages": "315-348",
+      "citation": "A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-02295-1_10",
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row CL28270 gives no authors or year; OpenAlex gives Alexander May, 2009. OpenAlex has no abstract; the reading note follows the lab's existing description of the chapter."
     }
   ]
 }

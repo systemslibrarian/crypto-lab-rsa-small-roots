@@ -116,14 +116,6 @@ npm run build
 npm run preview
 ```
 
-## Related Demos
-
-- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/): CRT broadcast and other RSA lessons.
-- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/): key generation and textbook arithmetic.
-- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/): general factoring algorithms.
-- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/): an introduction to bases and LLL.
-- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/): other lattice attack experiments.
-
 The source overlap check, inspected commit SHAs, integration handoff, and verification limits are recorded in [build notes](docs/build-notes.md).
 
 ## Build & Verify
@@ -182,8 +174,29 @@ Wiener ladders, theorem metadata, encryption samples, and missing reveal evidenc
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original small-roots attacks on RSA.** D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. [doi:10.1007/s001459900030](https://doi.org/10.1007/s001459900030). Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge's message-suffix exercise.
+- **The modular-to-integer step.** N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. [doi:10.1007/BFb0024458](https://doi.org/10.1007/BFb0024458). Gives the simpler lattice form of Coppersmith's one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks.
+- **Original LLL lattice-reduction paper.** A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. [doi:10.1007/BF01457454](https://doi.org/10.1007/BF01457454). Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code.
+- **Wiener's attack on short private exponents.** M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. [doi:10.1109/18.54902](https://doi.org/10.1109/18.54902). Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge's small-d exercise.
+- **Attack on larger private exponents.** D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. [doi:10.1109/18.850673](https://doi.org/10.1109/18.850673). Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack.
+- **Coppersmith-type attacks on real keys.** D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. [doi:10.1007/978-3-642-42045-0_18](https://doi.org/10.1007/978-3-642-42045-0_18). Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice.
+- **Survey of lattice attacks on RSA.** A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. [doi:10.1007/978-3-642-02295-1_10](https://doi.org/10.1007/978-3-642-02295-1_10). Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter.
 - **RSA specification.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). The RSA function and encoding specification, as construction background.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
+- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/)
+- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/)
+- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
+- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
+
+<!-- END GENERATED RELATED DEMOS -->

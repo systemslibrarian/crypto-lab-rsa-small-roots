@@ -1,0 +1,7 @@
+[
+  { "id": "rsa-forge", "title": "RSA Forge" },
+  { "id": "lll-break", "title": "LLL Break" },
+  { "id": "lattice-gentle", "title": "Lattice Gentle" },
+  { "id": "factor-forge", "title": "Factor Forge" },
+  { "id": "rsa-educational", "title": "Educational RSA" }
+]
